@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تغيرات الأرض الفجائية</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"Tahoma","Arial",sans-serif;background:linear-gradient(135deg,#eef7ff,#fff8e8);color:#18324a}
+.wrap{max-width:1000px;margin:auto;padding:22px}.school{text-align:center;font-weight:800;font-size:24px;color:#174c73;margin-bottom:15px}
+.card{background:#fff;border-radius:28px;box-shadow:0 14px 40px #173b5d20;padding:30px;margin:18px 0}
+.hero{text-align:center;background:linear-gradient(135deg,#0e6a8a,#35a6a0);color:white}
+h1{font-size:42px;margin:8px 0}.subtitle{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.field label{display:block;font-weight:bold;margin-bottom:7px}.field input,.field select{width:100%;padding:14px;border:2px solid #d6e5ee;border-radius:14px;font-size:18px}
+.btn{border:0;border-radius:15px;padding:14px 22px;font-size:18px;font-weight:800;cursor:pointer;margin:6px}.primary{background:#f5b52b;color:#17324a}.secondary{background:#176b8d;color:#fff}.danger{background:#d9534f;color:white}
+.center{text-align:center}.hidden{display:none}.timer{font-size:25px;font-weight:900;background:#fff3cd;padding:10px 18px;border-radius:14px;display:inline-block}
+.q{border:2px solid #e0edf3;border-radius:20px;padding:20px;margin:18px 0}.q h3{margin-top:0}.options label{display:block;padding:13px;border-radius:13px;background:#f5f9fb;margin:8px 0;cursor:pointer}.options label:hover{background:#e7f5f7}
+.feedback{display:none;margin-top:12px;padding:15px;border-radius:14px;background:#eef8ff}.correct{border-color:#45a86b}.wrong{border-color:#d9534f}
+.result{text-align:center}.score{font-size:44px;font-weight:900}.badge{display:inline-block;padding:10px 18px;border-radius:999px;background:#e9f6ec;font-weight:800}
+.cert{border:12px double #b38a2c;border-radius:22px;padding:30px;text-align:center;background:#fffdf5;position:relative}.cert h2{font-size:34px;color:#875f12}.student{font-size:42px;font-weight:900;color:#155b7a;margin:20px}.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;font-size:18px;margin:20px}.analysis{text-align:right}.bar{height:18px;background:#e6eef2;border-radius:10px;overflow:hidden}.fill{height:100%;background:#2e8b8b}.small{font-size:14px;color:#60788b}
+@media(max-width:700px){.grid,.cert-grid{grid-template-columns:1fr}h1{font-size:31px}.student{font-size:31px}.school{font-size:18px}}
+@media print{body{background:white}.no-print{display:none!important}.card{box-shadow:none}.cert{border:10px double #b38a2c;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="school">مدرسة ابتدائية هارون الرشيد للطفولة المبكرة بالهفوف</div>
+
+  <section id="start" class="card hero">
+    <div style="font-size:54px">🌍⚡</div>
+    <h1>مغامرة تغيّرات الأرض الفجائية</h1>
+    <div class="subtitle">نشاط تفاعلي ممتع — علوم الصف الثالث الابتدائي</div>
+    <p>اختبر معلوماتك وتعرّف إلى بعض التغيرات الفجائية التي تحدث على سطح الأرض.</p>
+  </section>
+
+  <section id="setup" class="card">
+    <h2>🎮 ابدأ المغامرة</h2>
+    <div class="grid">
+      <div class="field"><label>اسم الطالب</label><input id="student" placeholder="اكتب اسمك هنا"></div>
+      <div class="field"><label>درجة الصعوبة</label><select id="difficulty"><option>سهل</option><option selected>متوسط</option><option>متقدم</option></select></div>
+    </div>
+    <div class="center">
+      <p>⏱️ الوقت المحدد: <b>5 دقائق</b></p>
+      <button class="btn primary" onclick="startQuiz()">🚀 ابدأ النشاط</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="center"><span class="timer">⏱️ <span id="time">05:00</span></span></div>
+    <div id="questions"></div>
+    <div class="center"><button class="btn secondary" onclick="finishQuiz()">🏁 إنهاء النشاط</button></div>
+  </section>
+
+  <section id="result" class="card hidden result">
+    <h2>🎉 النتيجة</h2>
+    <div class="score" id="score"></div>
+    <div class="badge" id="level"></div>
+    <p id="summary"></p>
+    <div class="analysis" id="analysis"></div>
+    <button class="btn primary" onclick="showCertificate()">🏆 عرض الشهادة</button>
+  </section>
+
+  <section id="certificate" class="card hidden">
+    <div class="cert">
+      <div class="school">مدرسة ابتدائية هارون الرشيد للطفولة المبكرة بالهفوف</div>
+      <h2>شهادة إتمام نشاط تفاعلي</h2>
+      <div>تشهد المدرسة بأن الطالب/ـة</div>
+      <div class="student" id="certStudent"></div>
+      <div>قد أتم بنجاح نشاط</div>
+      <h2>«تغيرات الأرض الفجائية»</h2>
+      <div class="cert-grid">
+        <div><b>الصف:</b> الثالث الابتدائي</div>
+        <div><b>المادة:</b> العلوم</div>
+        <div><b>الدرجة:</b> <span id="certScore"></span></div>
+        <div><b>النسبة:</b> <span id="certPercent"></span></div>
+        <div><b>مستوى الأداء:</b> <span id="certLevel"></span></div>
+        <div><b>التاريخ:</b> <span id="date"></span></div>
+      </div>
+      <h3>✨ تم إتمام النشاط بنجاح ✨</h3>
+      <p>توقيع/اسم: <b>نوف ديزاين</b></p>
+      <p class="small">الحقوق / المعلمة نورة عبدالله</p>
+    </div>
+    <div class="center no-print">
+      <button class="btn primary" onclick="window.print()">🖨️ طباعة الشهادة</button>
+      <button class="btn secondary" onclick="location.reload()">🔄 نشاط جديد</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const data=[
+ {type:"tf",q:"تحدث بعض تغيّرات سطح الأرض فجأة، مثل الزلازل والبراكين.",a:true,e:"صحيح. الزلازل والبراكين من أمثلة التغيرات الفجائية التي يمكن أن تحدث بسرعة على سطح الأرض."},
+ {type:"tf",q:"تحدث البراكين عندما تندفع مواد منصهرة وغازات من باطن الأرض إلى سطحها.",a:true,e:"صحيح. قد تخرج المواد المنصهرة والغازات من باطن الأرض أثناء الثوران البركاني."},
+ {type:"tf",q:"الزلازل والبراكين تحدث دائمًا ببطء شديد ولا يمكن أن تكون فجائية.",a:false,e:"خطأ. الزلازل والبراكين من التغيرات الفجائية، وقد تحدث بسرعة."},
+ {type:"mc",q:"أي مما يأتي مثال على تغير فجائي في سطح الأرض؟",opts:["1) تكوّن التربة ببطء","2) الزلزال","3) نمو النبات","4) تجوية الصخور تدريجيًا"],a:1,e:"الإجابة الصحيحة هي (2) الزلزال؛ لأنه قد يسبب تغيرًا سريعًا ومفاجئًا في سطح الأرض."},
+ {type:"mc",q:"ماذا قد يخرج من البركان أثناء ثورانه؟",opts:["1) مواد منصهرة وغازات","2) ثلج فقط","3) ضوء الشمس","4) مياه البحر فقط"],a:0,e:"الإجابة الصحيحة هي (1) مواد منصهرة وغازات، وقد يصاحب الثوران خروج الرماد البركاني أيضًا."},
+ {type:"mc",q:"أي عبارة تصف التغيرات الفجائية في الأرض بشكل أفضل؟",opts:["1) تحدث دائمًا خلال آلاف السنين","2) لا تغيّر سطح الأرض","3) قد تحدث بسرعة وتغيّر سطح الأرض","4) تحدث في النباتات فقط"],a:2,e:"الإجابة الصحيحة هي (3). بعض التغيرات الفجائية قد تحدث بسرعة وتؤثر في شكل سطح الأرض."}
+];
+let answers=[], timer, seconds=300, finished=false;
+
+function startQuiz(){
+ const s=document.getElementById('student').value.trim();
+ if(!s){alert("فضلاً اكتب اسم الطالب أولاً.");return}
+ document.getElementById('setup').classList.add('hidden');
+ document.getElementById('quiz').classList.remove('hidden');
+ renderQuestions(); startTimer();
+}
+function renderQuestions(){
+ const box=document.getElementById('questions'); box.innerHTML="";
+ data.forEach((x,i)=>{
+  let html=`<div class="q" id="q${i}"><h3>${i+1}. ${x.q}</h3><div class="options">`;
+  if(x.type==="tf"){
+    html+=`<label><input type="radio" name="q${i}" value="true" onchange="check(${i},true)"> ✔️ صح</label>
+           <label><input type="radio" name="q${i}" value="false" onchange="check(${i},false)"> ✖️ خطأ</label>`;
+  }else{
+    x.opts.forEach((o,j)=>html+=`<label><input type="radio" name="q${i}" value="${j}" onchange="check(${i},${j})"> ${o}</label>`);
+  }
+  html+=`</div><div class="feedback" id="f${i}"></div></div>`;
+  box.innerHTML+=html;
+ });
+}
+function check(i,val){
+ answers[i]=val;
+ const ok=(val===data[i].a);
+ const q=document.getElementById("q"+i), f=document.getElementById("f"+i);
+ q.classList.toggle("correct",ok); q.classList.toggle("wrong",!ok);
+ f.style.display="block"; f.innerHTML=(ok?"✅ <b>إجابة صحيحة!</b> ":"❌ <b>ليست الإجابة الصحيحة.</b> ")+data[i].e;
+}
+function startTimer(){
+ timer=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){clearInterval(timer);finishQuiz(true)}},1000);
+}
+function updateTimer(){let m=Math.floor(seconds/60),s=seconds%60;document.getElementById("time").textContent=String(m).padStart(2,'0')+":"+String(s).padStart(2,'0')}
+function finishQuiz(auto=false){
+ if(finished)return; finished=true; clearInterval(timer);
+ let score=0; data.forEach((x,i)=>{if(answers[i]===x.a)score++});
+ let percent=Math.round(score/data.length*100);
+ let level=percent>=90?"ممتاز جدًا":percent>=80?"جيد جدًا":percent>=70?"جيد":"يحتاج مراجعة";
+ document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
+ document.getElementById('score').textContent=`${score} / ${data.length}`;
+ document.getElementById('level').textContent=level;
+ document.getElementById('summary').textContent=`النسبة: ${percent}% — ${auto?"انتهى الوقت. ":""}أحسنت، راجع التغذية الراجعة لكل سؤال.`;
+ let correct=data.map((x,i)=>answers[i]===x.a);
+ document.getElementById('analysis').innerHTML=`<h3>📊 تحليل الإجابات</h3>
+ <p>الإجابات الصحيحة: <b>${score}</b> من ${data.length}</p>
+ <p>الإجابات غير الصحيحة أو غير المجابة: <b>${data.length-score}</b></p>
+ <div class="bar"><div class="fill" style="width:${percent}%"></div></div>
+ <p class="small">نسبة الإتقان ${percent}%</p>`;
+ window.quizResult={score,percent,level};
+}
+function showCertificate(){
+ document.getElementById('result').classList.add('hidden');document.getElementById('certificate').classList.remove('hidden');
+ document.getElementById('certStudent').textContent=document.getElementById('student').value.trim();
+ document.getElementById('certScore').textContent=`${window.quizResult.score} / 6`;
+ document.getElementById('certPercent').textContent=window.quizResult.percent+"%";
+ document.getElementById('certLevel').textContent=window.quizResult.level;
+ document.getElementById('date').textContent=new Intl.DateTimeFormat('ar-SA',{dateStyle:'full'}).format(new Date());
+}
+</script>
+</body>
+</html>
